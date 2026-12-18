@@ -2,7 +2,7 @@
 
 API REST desenvolvida em Java com Spring Boot e MySQL para gerenciamento de cadastros de pessoas.
 
-O projeto tem como objetivo aplicar conceitos de programação orientada a objetos, arquitetura em camadas, persistência de dados e desenvolvimento de APIs REST.
+O projeto tem como objetivo aplicar conceitos de Programação Orientada a Objetos, arquitetura em camadas, persistência de dados e desenvolvimento de APIs REST.
 
 ## Tecnologias utilizadas
 
@@ -14,6 +14,7 @@ O projeto tem como objetivo aplicar conceitos de programação orientada a objet
 - MySQL
 - Maven
 - Jakarta Validation
+- JUnit 5 e Mockito
 - Git e GitHub
 - Postman
 
@@ -26,6 +27,7 @@ O projeto tem como objetivo aplicar conceitos de programação orientada a objet
 - Exclusão de registros.
 - Validação dos dados recebidos.
 - Tratamento centralizado de erros.
+- Testes unitários da camada de serviço.
 
 ## Endpoints da API
 
@@ -36,6 +38,24 @@ O projeto tem como objetivo aplicar conceitos de programação orientada a objet
 | GET | `/api/pessoas/{id}` | Buscar pessoa por ID |
 | PUT | `/api/pessoas/{id}` | Atualizar pessoa |
 | DELETE | `/api/pessoas/{id}` | Excluir pessoa |
+| GET | `/api/status` | Verificar disponibilidade da API |
+
+## Exemplo de requisição
+
+**POST `/api/pessoas`**
+
+```json
+{
+  "nome": "Marcos",
+  "idade": 20,
+  "sexo": "M",
+  "peso": 70.50,
+  "altura": 1.75,
+  "nacionalidade": "Brasileira"
+}
+```
+
+Os dados acima são apenas um exemplo de utilização.
 
 ## Arquitetura do projeto
 
@@ -53,6 +73,7 @@ O projeto utiliza MySQL para armazenar os dados das pessoas.
 
 - Banco de dados: `cadastro_pessoas`
 - Persistência realizada com Spring Data JPA e Hibernate.
+- Criação e atualização da estrutura gerenciadas pelo Hibernate durante o desenvolvimento.
 
 ## Como executar o projeto
 
@@ -61,8 +82,19 @@ O projeto utiliza MySQL para armazenar os dados das pessoas.
 3. Configure as credenciais do banco no arquivo `application.properties`.
 4. Abra o projeto no IntelliJ IDEA.
 5. Aguarde o carregamento das dependências Maven.
-6. Execute a classe CadastroApplication.
-7. Utilize o Postman para testar os endpoints.
+6. Certifique-se de que o MySQL esteja em execução.
+7. Execute a classe `CadastroApplication`.
+8. Utilize o Postman para testar os endpoints.
+
+## Testes
+
+O projeto possui testes unitários da camada de serviço, utilizando JUnit 5 e Mockito.
+
+Para executar os testes, utilize:
+
+```bash
+mvn test
+```
 
 ## Próximos passos
 
