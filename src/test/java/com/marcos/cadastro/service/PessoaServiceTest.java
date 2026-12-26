@@ -104,4 +104,44 @@ class PessoaServiceTest {
         verify(pessoaRepository).findById(id);
         verify(pessoaRepository).save(pessoa);
     }
+    @Test
+    void deveRetornarOptionalVazioQuandoPessoaNaoEncontradaAoAtualizar() {
+        Integer id = 50;
+        Pessoa pessoaAtualizada = new Pessoa();
+
+        when(pessoaRepository.findById(id)).thenReturn(Optional.empty());
+
+        Optional<Pessoa> resultado = pessoaService.atualizar(id, pessoaAtualizada);
+
+        assertTrue(resultado.isEmpty());
+        verify(pessoaRepository).findById(id);
+        verify(pessoaRepository, never()).save(any(Pessoa.class));
+    }
+
+    @Test
+    void deveDeletarPessoaQuandoEncontrada() {
+        Integer id = 1;
+        Pessoa pessoa = new Pessoa();
+
+        when(pessoaRepository.findById(id)).thenReturn(Optional.of(pessoa));
+
+        boolean resultado = pessoaService.deletar(id);
+
+        assertTrue(resultado);
+        verify(pessoaRepository).findById(id);
+        verify(pessoaRepository).delete(pessoa);
+    }
+
+    @Test
+    void naoDeveDeletarPessoaQuandoNaoEncontrada() {
+        Integer id = 50;
+
+        when(pessoaRepository.findById(id)).thenReturn(Optional.empty());
+
+        boolean resultado = pessoaService.deletar(id);
+
+        assertFalse(resultado);
+        verify(pessoaRepository).findById(id);
+        verify(pessoaRepository, never()).deleteById(anyInt());
+    }
 }

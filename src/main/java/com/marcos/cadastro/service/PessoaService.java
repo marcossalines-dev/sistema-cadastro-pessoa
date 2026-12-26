@@ -42,12 +42,13 @@ public class PessoaService {
         }
     }
     public boolean deletar(Integer id) {
-        boolean pessoaExiste = pessoaRepository.existsById(id);
-        if (pessoaExiste) {
-            pessoaRepository.deleteById(id);
-           return true;
-        } else {
-         return false;
+        Optional<Pessoa> pessoaEncontrada = pessoaRepository.findById(id);
+
+        if (pessoaEncontrada.isPresent()) {
+            pessoaRepository.delete(pessoaEncontrada.get());
+            return true;
         }
+
+        return false;
     }
 }
