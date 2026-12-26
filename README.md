@@ -118,7 +118,7 @@ mvn test
 **Marcos Vinicius de Souza Vack Salines**
 
 - GitHub: [@marcossalines-dev](https://github.com/marcossalines-dev)
-- LinkedIn: [Marcos Vinicius de Souza](https://www.linkedin.com/in/marcos-vinicius-de-souza-92728037b/)
+- LinkedIn: [Marcos Vinicius de Souza](https://www.linkedin.com/in/marcos-vinicius-92728037b/)
 
 ---
 
