@@ -1,8 +1,8 @@
 # Sistema de Cadastro de Pessoas
 
-API REST desenvolvida em Java com Spring Boot e MySQL para gerenciamento de cadastros de pessoas.
+API RESTful desenvolvida em **Java 25 com Spring Boot e MySQL**, para gerenciamento de cadastros de pessoas.
 
-O projeto tem como objetivo aplicar conceitos de Programação Orientada a Objetos, arquitetura em camadas, persistência de dados e desenvolvimento de APIs REST.
+O projeto tem como objetivo aplicar conceitos de Programação Orientada a Objetos, arquitetura em camadas, persistência de dados, validação de informações e desenvolvimento de APIs REST.
 
 ## Tecnologias utilizadas
 
@@ -14,7 +14,8 @@ O projeto tem como objetivo aplicar conceitos de Programação Orientada a Objet
 - MySQL
 - Maven
 - Jakarta Validation
-- JUnit 5 e Mockito
+- JUnit 5
+- Mockito
 - Git e GitHub
 - Postman
 
@@ -26,8 +27,8 @@ O projeto tem como objetivo aplicar conceitos de Programação Orientada a Objet
 - Atualização de cadastros.
 - Exclusão de registros.
 - Validação dos dados recebidos.
-- Tratamento centralizado de erros.
-- Testes unitários da camada de serviço.
+- Tratamento centralizado de exceções.
+- Testes unitários da camada de serviço com JUnit 5 e Mockito.
 
 ## Endpoints da API
 
@@ -55,40 +56,50 @@ O projeto tem como objetivo aplicar conceitos de Programação Orientada a Objet
 }
 ```
 
-Os dados acima são apenas um exemplo de utilização.
+Os dados apresentados são apenas um exemplo de utilização da API.
 
 ## Arquitetura do projeto
 
-O backend utiliza arquitetura em camadas, separando as responsabilidades:
+O backend utiliza arquitetura em camadas, separando as responsabilidades para facilitar a organização, manutenção e evolução do código.
 
 - **Entity:** representação das entidades e mapeamento com o banco de dados.
-- **Repository:** acesso e persistência dos dados.
-- **Service:** implementação das regras de negócio.
-- **Controller:** gerenciamento das requisições HTTP.
-- **Exception:** tratamento centralizado de exceções.
+- **Repository:** acesso e persistência dos dados utilizando Spring Data JPA.
+- **Service:** implementação das regras de negócio e processamento das operações.
+- **Controller:** gerenciamento das requisições HTTP e comunicação com a camada de serviço.
+- **Exception:** tratamento centralizado de exceções e padronização das respostas de erro.
 
 ## Banco de dados
 
-O projeto utiliza MySQL para armazenar os dados das pessoas.
+O projeto utiliza MySQL para armazenamento dos dados.
 
-- Banco de dados: `cadastro_pessoas`
+- Banco de dados: `cadastro_pessoas`.
 - Persistência realizada com Spring Data JPA e Hibernate.
 - Criação e atualização da estrutura gerenciadas pelo Hibernate durante o desenvolvimento.
 
 ## Como executar o projeto
 
 1. Instale o JDK 25 e o MySQL.
-2. Crie o banco de dados `cadastro_pessoas`.
-3. Configure as credenciais do banco no arquivo `application.properties`.
-4. Abra o projeto no IntelliJ IDEA.
-5. Aguarde o carregamento das dependências Maven.
-6. Certifique-se de que o MySQL esteja em execução.
-7. Execute a classe `CadastroApplication`.
-8. Utilize o Postman para testar os endpoints.
+2. Clone este repositório.
+3. Crie o banco de dados `cadastro_pessoas`.
+4. Configure as credenciais de acesso ao banco no arquivo `application.properties`.
+5. Abra o projeto no IntelliJ IDEA ou em outra IDE compatível com Maven.
+6. Aguarde o carregamento das dependências.
+7. Certifique-se de que o MySQL esteja em execução.
+8. Execute a classe `CadastroApplication`.
+9. Utilize o Postman para testar os endpoints.
 
 ## Testes
 
-O projeto possui testes unitários da camada de serviço, utilizando JUnit 5 e Mockito.
+O projeto possui **8 testes unitários** para a camada de serviço, utilizando JUnit 5 e Mockito.
+
+Os testes verificam cenários de:
+
+- Cadastro de pessoas.
+- Listagem de registros.
+- Busca por ID.
+- Atualização de cadastros.
+- Exclusão de registros.
+- Comportamentos quando uma pessoa não é encontrada.
 
 Para executar os testes, utilize:
 
