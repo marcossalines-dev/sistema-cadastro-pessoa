@@ -1,107 +1,62 @@
-
 package com.marcos.cadastro.service;
 
+import com.marcos.cadastro.dto.PessoaRequest;
 import com.marcos.cadastro.entity.Pessoa;
+import com.marcos.cadastro.entity.Status;
 import com.marcos.cadastro.repository.PessoaRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.springframework.web.server.ResponseStatusException;
+import java.time.LocalDate;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class PessoaServiceTest {
+    @Mock PessoaRepository repository;
+    PessoaService service;
 
-    @Mock
-    private PessoaRepository pessoaRepository;
+    @BeforeEach
+    void preparar() {
+        service = new PessoaService(repository, new RiscoService(repository));
+    }
 
-    @InjectMocks
-    private PessoaService pessoaService;
-
-    @Test
-    void deveSalvarPessoa() {
-        Pessoa pessoa = new Pessoa();
-
-        when(pessoaRepository.save(pessoa)).thenReturn(pessoa);
-
-        Pessoa resultado = pessoaService.salvar(pessoa);
-
-        assertEquals(pessoa, resultado);
-        verify(pessoaRepository).save(pessoa);
+    private Pessoa cadastrar(String cpf, String email) {
+        when(repository.save(any(Pessoa.class))).thenAnswer(i -> i.getArgument(0));
+        return service.salvar(new PessoaRequest("Ana Teste", cpf, email, "51999999999",
+                LocalDate.of(2000, 1, 1), "Brasileira"));
     }
 
     @Test
-    void deveListarTodasAsPessoas() {
-        List<Pessoa> listaPessoas = new ArrayList<>();
-        Pessoa pessoa = new Pessoa();
-        listaPessoas.add(pessoa);
-
-        when(pessoaRepository.findAll()).thenReturn(listaPessoas);
-
-        List<Pessoa> resultado = pessoaService.listarTodos();
-
-        assertEquals(listaPessoas.size(), resultado.size());
-        assertEquals(listaPessoas, resultado);
-
-        verify(pessoaRepository).findAll();
+    void aprovaCadastroSemRisco() {
+        assertEquals(Status.APROVADO, cadastrar("52998224725", "ana@exemplo.com").getStatus());
     }
 
     @Test
-    void deveBuscarPessoaPorId() {
-        Integer id = 1;
-        Pessoa pessoa = new Pessoa();
-
-        Optional<Pessoa> pessoaOptional = Optional.of(pessoa);
-
-        when(pessoaRepository.findById(id)).thenReturn(pessoaOptional);
-
-        Optional<Pessoa> resultado = pessoaService.buscarPorId(id);
-
-        assertTrue(resultado.isPresent());
-        assertEquals(pessoa, resultado.get());
-
-        verify(pessoaRepository).findById(id);
+    void reprovaCpfInvalido() {
+        assertEquals(Status.REPROVADO, cadastrar("11111111111", "ana@exemplo.com").getStatus());
     }
 
     @Test
-    void deveRetornarOptionalVazioQuandoPessoaNaoEncontrada() {
-        Integer id = 50;
-
-        when(pessoaRepository.findById(id)).thenReturn(Optional.empty());
-
-        Optional<Pessoa> resultado = pessoaService.buscarPorId(id);
-
-        assertTrue(resultado.isEmpty());
-
-        verify(pessoaRepository).findById(id);
+    void enviaEmailDescartavelParaAnalise() {
+        assertEquals(Status.EM_ANALISE, cadastrar("52998224725", "ana@yopmail.com").getStatus());
     }
 
     @Test
-    void deveAtualizarPessoaQuandoEncontrada() {
-        Integer id = 1;
-        Pessoa pessoa = new Pessoa();
-        Pessoa pessoaAtualizada = new Pessoa();
+    void reprovaCpfDuplicado() {
+        when(repository.countByCpfAndIdNot("52998224725", -1)).thenReturn(1L);
+        assertEquals(Status.REPROVADO, cadastrar("52998224725", "ana@exemplo.com").getStatus());
+    }
 
-        Optional<Pessoa> pessoaEncontrada = Optional.of(pessoa);
-
-        pessoaAtualizada.setNome("Marcos Atualizado");
-
-        when(pessoaRepository.findById(id)).thenReturn(pessoaEncontrada);
-        when(pessoaRepository.save(pessoa)).thenReturn(pessoa);
-
-        Optional<Pessoa> resultado = pessoaService.atualizar(id, pessoaAtualizada);
-
-        assertTrue(resultado.isPresent());
-        assertEquals("Marcos Atualizado", resultado.get().getNome());
-
-        verify(pessoaRepository).findById(id);
-        verify(pessoaRepository).save(pessoa);
+    @Test
+    void lancaErroQuandoNaoEncontra() {
+        when(repository.findById(50)).thenReturn(Optional.empty());
+        assertThrows(ResponseStatusException.class, () -> service.buscar(50));
     }
 }
