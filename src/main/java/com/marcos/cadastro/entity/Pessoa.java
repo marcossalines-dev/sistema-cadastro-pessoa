@@ -1,98 +1,47 @@
 package com.marcos.cadastro.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
-
+// Tabela nova para não conflitar com as colunas antigas de "pessoas"
 @Entity
-@Table(name = "pessoas")
+@Table(name = "cadastros")
 public class Pessoa {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
-    @NotBlank(message = "O nome não pode ficar vazio")
-    @Column(length = 100)
     private String nome;
-
-    @NotNull
-    @Min(value = 1, message = "A idade deve ser no mínimo 1")
-    private Integer idade;
-
-    @NotBlank
-    @Column(length = 1, columnDefinition = "CHAR(1)")
-    @Pattern(regexp = "M|F", message = "O sexo deve ser informado como M ou F")
-    private String sexo;
-
-    @NotNull
-    @Digits( integer = 3, fraction = 2)
-    @Column(precision = 5, scale = 2)
-    @DecimalMin(value = "0.01", message = "O peso deve ser maior que zero")
-    private BigDecimal peso;
-
-    @NotNull
-    @Digits( integer = 1, fraction = 2)
-    @Column(precision = 3, scale = 2)
-    @DecimalMin(value = "0.01", message = "A altura deve ser maior que zero")
-    private BigDecimal altura;
-
-    @NotBlank(message = "A nacionalidade não pode ficar vazia")
-    @Column(length = 50)
+    private String cpf;
+    private String email;
+    private String telefone;
+    private LocalDate dataNascimento;
     private String nacionalidade;
+    private int score;
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private Status status;
+    @Column(length = 500)
+    private String motivos;
+    private LocalDateTime criadoEm = LocalDateTime.now();
 
-    public Pessoa() {
-    }
-    public Integer getId() {
-        return id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public Integer getIdade() {
-        return idade;
-    }
-
-    public void setIdade(Integer idade) {
-        this.idade = idade;
-    }
-
-    public String getSexo() {
-        return sexo;
-    }
-
-    public void setSexo(String sexo) {
-        this.sexo = sexo;
-    }
-
-    public BigDecimal getPeso() {
-        return peso;
-    }
-
-    public void setPeso(BigDecimal peso) {
-        this.peso = peso;
-    }
-
-    public BigDecimal getAltura() {
-        return altura;
-    }
-
-    public void setAltura(BigDecimal altura) {
-        this.altura = altura;
-    }
-
-    public String getNacionalidade() {
-        return nacionalidade;
-    }
-
-    public void setNacionalidade(String nacionalidade) {
-        this.nacionalidade = nacionalidade;
-    }
+    public Integer getId() { return id; }
+    public String getNome() { return nome; }
+    public void setNome(String v) { nome = v; }
+    public String getCpf() { return cpf; }
+    public void setCpf(String v) { cpf = v; }
+    public String getEmail() { return email; }
+    public void setEmail(String v) { email = v; }
+    public String getTelefone() { return telefone; }
+    public void setTelefone(String v) { telefone = v; }
+    public LocalDate getDataNascimento() { return dataNascimento; }
+    public void setDataNascimento(LocalDate v) { dataNascimento = v; }
+    public String getNacionalidade() { return nacionalidade; }
+    public void setNacionalidade(String v) { nacionalidade = v; }
+    public int getScore() { return score; }
+    public void setScore(int v) { score = v; }
+    public Status getStatus() { return status; }
+    public void setStatus(Status v) { status = v; }
+    public String getMotivos() { return motivos; }
+    public void setMotivos(String v) { motivos = v; }
 }

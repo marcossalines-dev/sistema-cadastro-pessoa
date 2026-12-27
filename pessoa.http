@@ -1,12 +1,11 @@
-### Cadastrar uma pessoa
+### Cadastrar (dados fictícios)
 POST http://localhost:8080/api/pessoas
 Content-Type: application/json
 
-{
-  "nome": "Marcos",
-  "idade": 16,
-  "sexo": "M",
-  "peso": 73.50,
-  "altura": 1.80,
-  "nacionalidade": "Brasil"
-}
+{"nome":"Ana Teste","cpf":"52998224725","email":"ana@exemplo.com","telefone":"51999999999","dataNascimento":"2000-01-01","nacionalidade":"Brasileira"}
+
+### Fila de análise
+GET http://localhost:8080/api/pessoas?status=EM_ANALISE
+
+### Decidir
+PATCH http://localhost:8080/api/pessoas/1/decisao?status=APROVADO
